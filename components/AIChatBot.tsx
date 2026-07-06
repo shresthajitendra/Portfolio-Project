@@ -136,10 +136,10 @@ export default function AIChatBot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="fixed bottom-24 right-6 w-[340px] md:w-[380px] h-[480px] z-[9989] rounded-2xl border border-[var(--card-border)] bg-zinc-950/80 backdrop-blur-xl flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.6)] overflow-hidden"
+            className="fixed bottom-24 right-6 w-[340px] md:w-[380px] h-[480px] z-[9989] rounded-2xl border border-zinc-800/40 bg-zinc-950/20 backdrop-blur-md flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.6)] overflow-hidden"
           >
             {/* Header */}
-            <div className="p-4 border-b border-zinc-900 bg-zinc-950/50 flex justify-between items-center">
+            <div className="p-4 border-b border-zinc-900/50 bg-transparent flex justify-between items-center">
               <div className="flex items-center gap-2.5">
                 <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
                 <div>
@@ -214,7 +214,7 @@ export default function AIChatBot() {
             {/* Input Form */}
             <form
               onSubmit={handleSend}
-              className="p-3 border-t border-zinc-900 bg-zinc-950/40 flex gap-2"
+              className="p-3 border-t border-zinc-900/50 bg-transparent flex gap-2"
             >
               <input
                 type="text"

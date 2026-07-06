@@ -14,20 +14,38 @@ export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setStatus("sending");
 
-    // Simulate orbital data upload transmission delay
-    setTimeout(() => {
-      setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
-      
-      // Reset status to idle after alert
-      setTimeout(() => setStatus("idle"), 4000);
-    }, 1800);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+        
+        // Reset status to idle after alert
+        setTimeout(() => setStatus("idle"), 4000);
+      } else {
+        const errorData = await response.json().catch(() => ({}));
+        console.error("Transmission error details:", errorData);
+        setStatus("error");
+        setTimeout(() => setStatus("idle"), 5000);
+      }
+    } catch (err) {
+      console.error("Failed to connect to gateway:", err);
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 5000);
+    }
   };
 
   return (
@@ -96,6 +114,12 @@ export default function Contact() {
             {status === "success" && (
               <div className="text-xs text-emerald-400 font-mono bg-emerald-500/10 border border-emerald-500/20 px-4 py-3 rounded-lg animate-pulse">
                 SYS_SUCCESS: Transmission uploaded to Kathmandu gateway coordinates.
+              </div>
+            )}
+
+            {status === "error" && (
+              <div className="text-xs text-rose-400 font-mono bg-rose-500/10 border border-rose-500/20 px-4 py-3 rounded-lg">
+                SYS_ERROR: Transmission failed. Check your network or credentials setup.
               </div>
             )}
 

@@ -32,6 +32,16 @@ export default function MouseFollower() {
       yDotTo(e.clientY);
       xRingTo(e.clientX);
       yRingTo(e.clientY);
+
+      // Hide custom cursor when hovering over the AI chat widget
+      const aisaRoot = document.getElementById("aisa-root");
+      if (aisaRoot && aisaRoot.contains(e.target as Node)) {
+        gsap.to([cursorDot, cursorRing], { opacity: 0, duration: 0.15 });
+        document.body.style.cursor = "auto";
+      } else {
+        gsap.to([cursorDot, cursorRing], { opacity: 1, duration: 0.15 });
+        if (window.innerWidth > 768) document.body.style.cursor = "none";
+      }
     };
 
     window.addEventListener("mousemove", handleMouseMove);

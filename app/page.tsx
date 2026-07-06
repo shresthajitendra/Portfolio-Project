@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import CanvasLoader from "@/components/CanvasLoader";
 import Navbar from "@/components/Navbar";
 import MouseFollower from "@/components/MouseFollower";
-import AIChatBot from "@/components/AIChatBot";
+
 import SectionDotNav from "@/components/SectionDotNav";
 import Hero from "@/sections/Hero";
 import About from "@/sections/About";
@@ -70,8 +70,7 @@ export default function Home() {
         </AnimatePresence>
       </div>
 
-      {/* 7. Floating AI Chatbot */}
-      {!isLoading && <AIChatBot />}
+
     </main>
   );
 }

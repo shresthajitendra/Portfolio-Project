@@ -147,11 +147,14 @@ export default function Hero({ isLoading }: HeroProps) {
         </div>
 
         {/* Right Side: WebGL R3F Canvas Model */}
-        <div className="col-span-12 lg:col-span-6 w-full flex items-center justify-center overflow-visible relative">
+        <div className="col-span-12 lg:col-span-6 w-full flex flex-col items-center justify-center overflow-visible relative">
           {/* Inner circle glowing frame */}
           <div className="absolute w-[320px] md:w-[480px] h-[320px] md:h-[480px] rounded-full bg-gradient-to-r from-cyan-500/5 to-purple-500/5 blur-[40px] pointer-events-none -z-10" />
           
           <ThreeCanvas isLoading={isLoading} />
+          <div className="absolute top-[40%] left-1/2 -translate-x-1/2 z-20">
+            <img src="/jiten.png" alt="Jitendra Shrestha" className="w-[200px] h-[200px] rounded-full object-cover shadow-2xl border-2 border-cyan-500/30" />
+          </div>
         </div>
 
       </div>

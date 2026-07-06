@@ -8,12 +8,12 @@ export const PERSONAL_INFO = {
     "AI Enthusiast"
   ],
   location: "Nepal",
-  email: "jitendra.shrestha@example.com", // placeholder, easily editable
-  github: "https://github.com/jitendrashrestha", // placeholders
-  linkedin: "https://linkedin.com/in/jitendrashrestha",
-  instagram: "https://instagram.com/jitendrashrestha",
-  twitter: "https://twitter.com/jitendra_shre",
-  facebook: "https://facebook.com/jitendrashrestha",
+  email: "info@jitendra-shrestha.com.np",
+  github: "https://github.com/shresthajitendra",
+  linkedin: "https://www.linkedin.com/in/jitendra-shrestha-aa780b301?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+  instagram: "https://www.instagram.com/jitendra_shrestha65?igsh=N3U2dnMxZjJqNWh0",
+  twitter: "https://x.com/shresthajiten65",
+  facebook: "https://www.facebook.com/shresthajiten93",
   resumeUrl: "#",
   aboutSummary: "I am a passionate developer bridging the gap between immersive creative interfaces and advanced artificial intelligence. Currently pursuing my studies, my journey centers around crafting luxurious digital experiences that load in milliseconds and feel like premium cinematic encounters, whilst engineering backend systems that process smart computations.",
   vision: "To engineer the next generation of human-AI interfaces, where 3D graphics, smooth kinetics, and large language models merge into a single seamless medium.",

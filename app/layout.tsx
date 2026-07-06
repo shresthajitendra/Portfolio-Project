@@ -3,6 +3,7 @@ import { Outfit, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import SmoothScroll from "@/components/SmoothScroll";
+import Script from "next/script";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -54,6 +55,13 @@ export default function RootLayout({
             {children}
           </SmoothScroll>
         </ThemeProvider>
+        <Script
+          src="https://jiten332893.pythonanywhere.com/static/widget.js"
+          data-api-url="https://jiten332893.pythonanywhere.com/api/chat"
+          data-name="Site Assistant"
+          data-accent="#39ffe0"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
