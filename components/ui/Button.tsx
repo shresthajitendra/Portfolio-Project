@@ -30,23 +30,23 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 variant === "outline",
 
               // Gold Theme Button
-              "border border-amber-500/30 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 hover:border-amber-400/60 hover:shadow-[0_0_15px_rgba(245,158,11,0.2)]":
+              "border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-200 hover:bg-amber-500/20 hover:border-amber-400/60 hover:shadow-[0_0_15px_rgba(245,158,11,0.2)]":
                 variant === "gold",
 
               // Cyan Theme Button
-              "border border-cyan-500/30 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 hover:border-cyan-400/60 hover:shadow-[0_0_15px_rgba(6,182,212,0.2)]":
+              "border border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-200 hover:bg-cyan-500/20 hover:border-cyan-400/60 hover:shadow-[0_0_15px_rgba(6,182,212,0.2)]":
                 variant === "cyan",
 
               // Emerald Theme Button
-              "border border-emerald-500/30 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/20 hover:border-emerald-400/60 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)]":
+              "border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-200 hover:bg-emerald-500/20 hover:border-emerald-400/60 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)]":
                 variant === "emerald",
 
               // Primary Solid Dark
-              "bg-white text-black hover:bg-zinc-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)]":
+              "bg-slate-900 text-white dark:bg-white dark:text-black hover:bg-slate-800 dark:hover:bg-zinc-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)]":
                 variant === "primary",
 
               // Secondary
-              "bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-800 hover:text-white":
+              "bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 hover:text-slate-900 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:bg-zinc-800 dark:hover:text-white":
                 variant === "secondary",
             },
             className

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 const SECTIONS = [
   { id: "home",         label: "Home" },
@@ -47,37 +46,33 @@ export default function SectionDotNav() {
         const isActive = activeSection === id;
         return (
           <div key={id} className="relative flex items-center justify-end group">
-            {/* Tooltip label */}
-            <AnimatePresence>
-              {hoveredDot === id && (
-                <motion.span
-                  initial={{ opacity: 0, x: 8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 8 }}
-                  className="absolute right-7 text-[10px] font-mono uppercase tracking-widest text-zinc-400 whitespace-nowrap pointer-events-none"
-                >
-                  {label}
-                </motion.span>
-              )}
-            </AnimatePresence>
+            {/* Tooltip label — pure CSS, no framer-motion */}
+            <span
+              className="absolute right-7 text-[10px] font-mono uppercase tracking-widest text-zinc-400 whitespace-nowrap pointer-events-none transition-all duration-200"
+              style={{
+                opacity: hoveredDot === id ? 1 : 0,
+                transform: hoveredDot === id ? "translateX(0)" : "translateX(8px)",
+              }}
+            >
+              {label}
+            </span>
 
             {/* Dot */}
             <button
               onClick={() => scrollTo(id)}
               onMouseEnter={() => setHoveredDot(id)}
               onMouseLeave={() => setHoveredDot(null)}
-              className="relative flex items-center justify-center cursor-pointer"
+              className="relative flex items-center justify-center cursor-pointer p-2 min-w-[24px] min-h-[24px]"
               aria-label={`Scroll to ${label}`}
             >
-              <motion.div
-                animate={{
+              <div
+                className="rounded-full transition-all duration-300"
+                style={{
                   width: isActive ? 20 : 6,
-                  height: isActive ? 6 : 6,
+                  height: 6,
                   backgroundColor: isActive ? "#00f0ff" : "#3f3f46",
                   boxShadow: isActive ? "0 0 10px rgba(6,182,212,0.6)" : "none",
                 }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="rounded-full"
               />
             </button>
           </div>

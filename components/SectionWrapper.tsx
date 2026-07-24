@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import React, { useRef, useEffect, useState } from "react";
 
 interface SectionWrapperProps {
   children: React.ReactNode;
@@ -14,10 +13,26 @@ export default function SectionWrapper({
   children,
   id,
   className = "",
-  delay = 0
+  delay = 0,
 }: SectionWrapperProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const ref = useRef<HTMLElement>(null);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "-100px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -25,19 +40,23 @@ export default function SectionWrapper({
       ref={ref}
       className={`relative w-full py-20 md:py-32 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden ${className}`}
     >
-      {/* Space inspired grid divider structure behind section content */}
+      {/* Space inspired grid divider */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent opacity-40" />
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent opacity-40" />
 
-      {/* Slide up fade trigger */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-        transition={{ duration: 0.8, delay: delay, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full h-full relative z-10"
+      {/* Slide up fade trigger — pure CSS transition, no framer-motion */}
+      <div
+        className="w-full h-full relative z-10 transition-all"
+        style={{
+          opacity: isInView ? 1 : 0,
+          transform: isInView ? "translateY(0)" : "translateY(40px)",
+          transitionDuration: "0.7s",
+          transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+          transitionDelay: `${delay}s`,
+        }}
       >
         {children}
-      </motion.div>
+      </div>
     </section>
   );
 }

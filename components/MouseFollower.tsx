@@ -8,14 +8,12 @@ export default function MouseFollower() {
   const cursorRingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Skip entirely on mobile/touch — GSAP never runs
+    if (window.innerWidth <= 768 || navigator.maxTouchPoints > 0) return;
+
     const cursorDot = cursorDotRef.current;
     const cursorRing = cursorRingRef.current;
     if (!cursorDot || !cursorRing) return;
-
-    // Hide default cursor in desktop
-    if (window.innerWidth > 768) {
-      document.body.style.cursor = "none";
-    }
 
     // Set initial positions
     gsap.set(cursorDot, { xPercent: -50, yPercent: -50 });

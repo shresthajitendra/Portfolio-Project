@@ -50,7 +50,7 @@ export default function Certificates() {
             </div>
 
             {/* Date details */}
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-zinc-600 mt-6 pt-4 border-t border-zinc-900/50">
+            <div className="flex items-center gap-1.5 text-[10px] font-mono text-zinc-400 mt-6 pt-4 border-t border-zinc-900/50">
               <Calendar size={10} />
               <span>ISSUED: {cert.date}</span>
             </div>

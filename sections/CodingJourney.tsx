@@ -42,7 +42,7 @@ export default function CodingJourney() {
                 <span className="text-xs font-mono font-bold tracking-widest text-[#d4af37]">
                   {item.year}
                 </span>
-                <span className="text-[9px] font-mono text-zinc-600 uppercase">
+                <span className="text-[9px] font-mono text-zinc-400 uppercase">
                   Telemetry Point #{idx + 1}
                 </span>
               </div>

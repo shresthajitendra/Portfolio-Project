@@ -1,11 +1,10 @@
 export const PERSONAL_INFO = {
   name: "Jitendra Shrestha",
-  title: "Future AI Engineer & Creative Developer",
+  title: "Future AI Engineer",
   taglines: [
     "Future AI Engineer",
-    "Creative Developer",
-    "Web Developer",
-    "AI Enthusiast"
+    "Machine Learning Enthusiast",
+    "Tech Explorer"
   ],
   location: "Nepal",
   email: "info@jitendra-shrestha.com.np",
@@ -14,14 +13,15 @@ export const PERSONAL_INFO = {
   instagram: "https://www.instagram.com/jitendra_shrestha65?igsh=N3U2dnMxZjJqNWh0",
   twitter: "https://x.com/shresthajiten65",
   facebook: "https://www.facebook.com/shresthajiten93",
+  whatsapp: "https://wa.me/9746960014",
   resumeUrl: "#",
-  aboutSummary: "I am a passionate developer bridging the gap between immersive creative interfaces and advanced artificial intelligence. Currently pursuing my studies, my journey centers around crafting luxurious digital experiences that load in milliseconds and feel like premium cinematic encounters, whilst engineering backend systems that process smart computations.",
-  vision: "To engineer the next generation of human-AI interfaces, where 3D graphics, smooth kinetics, and large language models merge into a single seamless medium.",
-  passion: "Creative coding, WebGL, custom shader rendering, neural network modeling, and interactive storytelling.",
+  aboutSummary: "I'm Jitendra Shrestha, a BSc.CSIT student from Samriddhi College, Nepal — driven by a deep passion for technology, creativity, and building things that matter. I believe that great software is a form of art. When I'm not writing code, you'll find me sketching, drawing, and exploring visual art. Programming and drawing both come from the same place: a desire to create something meaningful. I'm also a proud General Member of Samriddhi IT Club, where I connect with like-minded tech enthusiasts, attend workshops, and grow both technically and professionally.",
+  vision: "To become a leading AI Engineer, architecting next-generation intelligent systems and pushing the boundaries of artificial intelligence.",
+  passion: "Artificial Intelligence, neural networks, problem-solving, and continuous learning.",
   goals: [
-    "Integrate advanced multi-modal AI systems into public-facing web platforms.",
-    "Build Awwwards-worthy web experiences that challenge current frontend boundaries.",
-    "Contribute to open-source graphics and AI middleware solutions."
+    "Master advanced Machine Learning and Deep Learning concepts.",
+    "Build impactful AI-driven applications that solve real-world problems.",
+    "Contribute to the research and development of future AI technologies."
   ]
 };
 
@@ -32,53 +32,43 @@ export const SKILLS = [
   { name: "JavaScript / TS", level: 90, category: "Languages", color: "gold" },
   { name: "Python", level: 85, category: "Languages", color: "gold" },
   { name: "C / C++", level: 80, category: "Languages", color: "gold" },
-  { name: "Three.js / WebGL", level: 75, category: "Creative", color: "purple" },
-  { name: "GSAP / Framer", level: 88, category: "Creative", color: "purple" },
+  { name: "Canva", level: 85, category: "Creative", color: "purple" },
   { name: "Figma", level: 82, category: "Creative", color: "purple" },
   { name: "Git & GitHub", level: 90, category: "Tools", color: "emerald" },
+  { name: "Red Hat Linux", level: 85, category: "Tools", color: "emerald" },
   { name: "AI / ML Basics", level: 70, category: "AI & Tools", color: "emerald" },
   { name: "HTML & CSS", level: 95, category: "Frontend", color: "cyan" }
 ];
 
 export const PROJECTS = [
   {
-    id: "quantum-eye",
-    title: "QuantumEye - AI Vision Portal",
-    description: "An advanced multi-modal computer vision interface designed to detect and categorize neural patterns in real time using client-side WebGL acceleration.",
-    tech: ["Next.js", "Three.js", "Python", "Tailwind CSS"],
+    id: "portfolio-website",
+    title: "Personal Portfolio Website",
+    description: "My very first project — this portfolio website built with pure HTML, CSS, and JavaScript. A milestone that represents my journey from student to developer, showcasing my work, skills, and journey.",
+    tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
     image: "/projects/project1.jpg",
-    github: "https://github.com",
-    live: "https://example.com",
+    github: "https://github.com/shresthajitendra/Portfolio-website/blob/main/index.html",
+    live: "https://jitendra-portfolio-site.vercel.app",
     featured: true
   },
   {
-    id: "stellar-mesh",
-    title: "StellarMesh - 3D Graph Editor",
-    description: "A collaborative 3D node editor allowing users to organize complex AI data paths within an astronomical constellation matrix.",
-    tech: ["React Three Fiber", "GSAP", "TypeScript", "Tailwind CSS"],
+    id: "age-calculator",
+    title: "Advanced Age Calculator",
+    description: "A fully functional Age Calculator that computes exact age in years, months, and days. Features API integration for real-time data fetching and a clean, intuitive interface — demonstrating DOM manipulation, asynchronous logic, and responsive UX design.",
+    tech: ["JavaScript", "HTML5", "CSS3", "API Integration"],
     image: "/projects/project2.jpg",
-    github: "https://github.com",
-    live: "https://example.com",
+    github: "https://github.com/shresthajitendra/Portfolio-website/blob/main/age-calculator.html",
+    live: "https://jitendra-portfolio-site.vercel.app/age-calculator.html",
     featured: true
   },
   {
-    id: "nebula-os",
-    title: "NebulaOS - Immersive Dashboard",
-    description: "A futuristic orbital terminal operating system mockup designed for managing cloud-based machine learning pipelines with high-speed rendering.",
-    tech: ["Next.js", "Framer Motion", "Three.js", "Tailwind CSS"],
+    id: "coming-soon",
+    title: "Project #03 — In Development",
+    description: "Something exciting is in the works. Built on lessons learned from previous projects, it promises fresh features and new innovations. Stay tuned for the big reveal!",
+    tech: ["Coming Soon"],
     image: "/projects/project3.jpg",
-    github: "https://github.com",
-    live: "https://example.com",
-    featured: true
-  },
-  {
-    id: "chroma-flow",
-    title: "ChromaFlow - Generative Audio",
-    description: "A generative audio synthesiser converting user cursor movements and voice pitch into floating color fields and ambient drone soundscapes.",
-    tech: ["Web Audio API", "Three.js", "Framer Motion", "Tailwind CSS"],
-    image: "/projects/project4.jpg",
-    github: "https://github.com",
-    live: "https://example.com",
+    github: "",
+    live: "",
     featured: false
   }
 ];
@@ -86,34 +76,27 @@ export const PROJECTS = [
 export const EDUCATION = [
   {
     id: "edu-1",
-    degree: "Bachelor of Science in Computer Science & Information Technology",
-    institution: "Tribhuvan University, Nepal",
-    duration: "2023 - Present",
-    description: "Deepening knowledge in advanced algorithms, artificial intelligence, database engines, and software architectural designs.",
+    degree: "BSc. Computer Science & Information Technology (BSc.CSIT)",
+    institution: "Samriddhi College",
+    duration: "2025 - Present",
+    description: "Pursuing my Bachelor's degree. Deepening my knowledge in core computer science principles, advanced algorithms, and software engineering.",
     status: "ongoing"
   },
   {
     id: "edu-2",
-    degree: "Self-Directed Advanced Curriculum: Deep Learning & Graphics",
-    institution: "Neural Networks, Shaders, WebGL & Three.js",
-    duration: "2022 - Present",
-    description: "Independent projects and advanced certifications covering WebGL pipelines, custom shaders, and neural networks modeling.",
+    degree: "Self-Directed AI & Machine Learning",
+    institution: "Independent Curriculum",
+    duration: "2026",
+    description: "Actively studying Artificial Intelligence, Deep Learning, and Neural Networks outside of formal education to become a top-tier AI Engineer.",
     status: "ongoing"
-  }
-];
-
-export const ROADMAP = [
-  {
-    title: "Q4 2026: Advanced Shader Techniques",
-    description: "Mastering raymarching, volumetric rendering, and interactive fluid simulations in WebGL."
   },
   {
-    title: "Q2 2027: LLM Fine-Tuning & Quantization",
-    description: "Learning specific techniques to deploy lightweight custom neural models locally on consumer devices."
-  },
-  {
-    title: "Q4 2027: Building Multi-Agent Web Systems",
-    description: "Creating networks of micro-agents communicating in real-time within immersive 3D portals."
+    id: "edu-3",
+    degree: "+2 Degree in Science (Physics)",
+    institution: "National Examination Board (NEB)",
+    duration: "2023 - 2025",
+    description: "Completed higher secondary education in the Science faculty with a focus on Physics, building a strong mathematical and analytical foundation for engineering. Achieved a GPA of 3.08.",
+    status: "completed"
   }
 ];
 
@@ -176,33 +159,18 @@ export const SERVICES = [
 
 export const CODING_JOURNEY = [
   {
-    year: "2021",
-    title: "The Spark",
-    description: "Wrote first lines of HTML, CSS, and basic JavaScript. Discovered the thrill of building code output directly in the browser."
-  },
-  {
-    year: "2022",
-    title: "Expanding Frameworks",
-    description: "Mastered React and modern ES6 scripting. Transitioned to building complex modular dashboard applications."
-  },
-  {
-    year: "2023",
-    title: "Diving into Next.js & Python",
-    description: "Began university degree. Expanded to Next.js App Router for web applications, and Python for data analysis and algorithmic solving."
-  },
-  {
     year: "2024",
-    title: "Unifying 3D Graphics & AI",
-    description: "Discovered Three.js, shaders, and linear algebra. Built custom neural models in Python and integrated them with frontend WebGL layers."
+    title: "The Spark (+2 Days)",
+    description: "Started learning programming lightly while studying in my +2. Wrote my first lines of code and discovered my passion for technology."
   },
   {
     year: "2025",
-    title: "Premium Engineering Focus",
-    description: "Adopting high-end animations (GSAP, Framer Motion) and smooth scrolling, working with generative AI nodes and interactive chatbot UI design."
+    title: "Bachelor's at Samriddhi College",
+    description: "Started my Bachelor's degree at Samriddhi College (currently in my 2nd semester). Dived deep into serious programming, exploring frameworks, and building real-world projects."
   },
   {
-    year: "2026",
+    year: "Future",
     title: "The Vision Horizon",
-    description: "Aiming to build Awwwards-winning immersive portfolios and production AI web integrations as a leading Creative AI Engineer."
+    description: "Aiming to become a top-tier AI Engineer, architecting and deploying advanced artificial intelligence systems that solve real-world problems."
   }
 ];

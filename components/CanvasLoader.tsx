@@ -81,7 +81,7 @@ export default function CanvasLoader({ onComplete }: CanvasLoaderProps) {
           <p className="text-zinc-300 font-semibold uppercase tracking-widest text-[#d4af37]">
             Antigravity OS
           </p>
-          <p className="text-zinc-600 mt-1">LATITUDE: 27.7172° N // LONGITUDE: 85.3240° E</p>
+          <p className="text-zinc-600 mt-1">LOCATION: KATHMANDU, NEPAL</p>
         </div>
         <div className="text-right">
           <p className="text-[#00f0ff] animate-pulse">STATUS: INITIALIZING_SEQUENCE</p>
