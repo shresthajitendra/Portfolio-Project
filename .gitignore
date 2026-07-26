@@ -41,3 +41,11 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# Documents and archives in root
+/*.zip
+/*.docx
+/Logo.png
+/project1.png
+/project2.png
+/parse.js

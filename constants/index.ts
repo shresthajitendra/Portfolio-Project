@@ -14,7 +14,7 @@ export const PERSONAL_INFO = {
   twitter: "https://x.com/shresthajiten65",
   facebook: "https://www.facebook.com/shresthajiten93",
   whatsapp: "https://wa.me/9746960014",
-  resumeUrl: "#",
+  resumeUrl: "/Jitendra_Shrestha_CV.pdf",
   aboutSummary: "I'm Jitendra Shrestha, a BSc.CSIT student from Samriddhi College, Nepal — driven by a deep passion for technology, creativity, and building things that matter. I believe that great software is a form of art. When I'm not writing code, you'll find me sketching, drawing, and exploring visual art. Programming and drawing both come from the same place: a desire to create something meaningful. I'm also a proud General Member of Samriddhi IT Club, where I connect with like-minded tech enthusiasts, attend workshops, and grow both technically and professionally.",
   vision: "To become a leading AI Engineer, architecting next-generation intelligent systems and pushing the boundaries of artificial intelligence.",
   passion: "Artificial Intelligence, neural networks, problem-solving, and continuous learning.",
@@ -26,18 +26,19 @@ export const PERSONAL_INFO = {
 };
 
 export const SKILLS = [
-  { name: "Next.js", level: 92, category: "Frontend", color: "cyan" },
-  { name: "React", level: 95, category: "Frontend", color: "cyan" },
-  { name: "Tailwind CSS", level: 98, category: "Frontend", color: "cyan" },
-  { name: "JavaScript / TS", level: 90, category: "Languages", color: "gold" },
-  { name: "Python", level: 85, category: "Languages", color: "gold" },
-  { name: "C / C++", level: 80, category: "Languages", color: "gold" },
-  { name: "Canva", level: 85, category: "Creative", color: "purple" },
-  { name: "Figma", level: 82, category: "Creative", color: "purple" },
-  { name: "Git & GitHub", level: 90, category: "Tools", color: "emerald" },
-  { name: "Red Hat Linux", level: 85, category: "Tools", color: "emerald" },
-  { name: "AI / ML Basics", level: 70, category: "AI & Tools", color: "emerald" },
-  { name: "HTML & CSS", level: 95, category: "Frontend", color: "cyan" }
+  { name: "Next.js", label: "UI Architecture & Server Components", category: "Frontend & Web Stack", color: "cyan", level: 88 },
+  { name: "React", label: "Component Assembly & State Control", category: "Frontend & Web Stack", color: "cyan", level: 90 },
+  { name: "Tailwind CSS", label: "Responsive Layouts & Fluid Styling", category: "Frontend & Web Stack", color: "cyan", level: 92 },
+  { name: "JavaScript / TS", label: "Asynchronous Logic & DOM Control", category: "Frontend & Web Stack", color: "cyan", level: 85 },
+  { name: "HTML & CSS", label: "Semantic Structure & Core Layouts", category: "Frontend & Web Stack", color: "cyan", level: 95 },
+  { name: "Python", label: "Automation, Scripting & AI Base", category: "Programming Languages & Tools", color: "gold", level: 75 },
+  { name: "C / C++", label: "Algorithmic Logic & Memory Basics", category: "Programming Languages & Tools", color: "gold", level: 78 },
+  { name: "Git & GitHub", label: "Version Control & Cloud Repositories", category: "Programming Languages & Tools", color: "gold", level: 82 },
+  { name: "Red Hat Linux", label: "OS Fundamentals & Command Line", category: "Programming Languages & Tools", color: "gold", level: 70 },
+  { name: "AI / ML Basics", label: "Active Specialization & Neural Nets Study", category: "Artificial Intelligence", color: "emerald", level: 55 },
+  { name: "Figma", label: "UX Interface Drafting & Bento Grids", category: "Creative Tools", color: "purple", level: 72 },
+  { name: "Canva", label: "Visual Assets & Vector Design", category: "Creative Tools", color: "purple", level: 80 },
+  { name: "Drawing", label: "Creative Visualization & Sketching", category: "Creative Tools", color: "purple", level: 89 }
 ];
 
 export const PROJECTS = [
@@ -45,8 +46,8 @@ export const PROJECTS = [
     id: "portfolio-website",
     title: "Personal Portfolio Website",
     description: "My very first project — this portfolio website built with pure HTML, CSS, and JavaScript. A milestone that represents my journey from student to developer, showcasing my work, skills, and journey.",
-    tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-    image: "/projects/project1.jpg",
+    tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "Frontend"],
+    image: "/project1.png",
     github: "https://github.com/shresthajitendra/Portfolio-website/blob/main/index.html",
     live: "https://jitendra-portfolio-site.vercel.app",
     featured: true
@@ -55,8 +56,8 @@ export const PROJECTS = [
     id: "age-calculator",
     title: "Advanced Age Calculator",
     description: "A fully functional Age Calculator that computes exact age in years, months, and days. Features API integration for real-time data fetching and a clean, intuitive interface — demonstrating DOM manipulation, asynchronous logic, and responsive UX design.",
-    tech: ["JavaScript", "HTML5", "CSS3", "API Integration"],
-    image: "/projects/project2.jpg",
+    tech: ["JavaScript", "HTML5", "CSS3", "API Integration", "Frontend"],
+    image: "/project2.png",
     github: "https://github.com/shresthajitendra/Portfolio-website/blob/main/age-calculator.html",
     live: "https://jitendra-portfolio-site.vercel.app/age-calculator.html",
     featured: true
@@ -66,7 +67,7 @@ export const PROJECTS = [
     title: "Project #03 — In Development",
     description: "Something exciting is in the works. Built on lessons learned from previous projects, it promises fresh features and new innovations. Stay tuned for the big reveal!",
     tech: ["Coming Soon"],
-    image: "/projects/project3.jpg",
+    image: "",
     github: "",
     live: "",
     featured: false
@@ -103,24 +104,38 @@ export const EDUCATION = [
 export const CERTIFICATES = [
   {
     id: "cert-1",
-    title: "Deep Learning Specialization",
-    issuer: "Coursera / DeepLearning.AI",
-    date: "2025",
-    image: "/certs/cert1.jpg"
+    title: "Certificate of Participation — AI Bootcamp",
+    issuer: "CSIT Association of Nepal / DLYTICA Academy",
+    date: "June 2026",
+    file: "/certs/AI_Bootcamp_certificate.jpg"
   },
   {
     id: "cert-2",
-    title: "Three.js Journey Certification",
-    issuer: "Bruno Simon Journey",
-    date: "2025",
-    image: "/certs/cert2.jpg"
+    title: "AI for Starters: Learn, Build, and apply AI in the real world",
+    issuer: "Skill Lab",
+    date: "2026",
+    file: "/certs/AI for starter certificate.pdf"
   },
   {
     id: "cert-3",
-    title: "Next.js Production Architecture",
-    issuer: "Vercel Academy",
+    title: "From College to Corporate: HR Essential Guide",
+    issuer: "Skill Lab",
     date: "2026",
-    image: "/certs/cert3.jpg"
+    file: "/certs/HR Essential Certificate.pdf"
+  },
+  {
+    id: "cert-4",
+    title: "Red Hat Training: Getting Started with Linux Fundamentals (RH104 - RHA) - Ver. 9.1",
+    issuer: "Red Hat Academy",
+    date: "2026",
+    file: "/certs/redhatlinux9.pdf"
+  },
+  {
+    id: "cert-5",
+    title: "Red Hat System Administration I (RH124 - RHA) - Ver. 10",
+    issuer: "Red Hat Academy",
+    date: "2026",
+    file: "/certs/redhatlinux10_certificate.pdf"
   }
 ];
 

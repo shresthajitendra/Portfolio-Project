@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { ArrowUp, Cpu } from "lucide-react";
 import { PERSONAL_INFO } from "@/constants";
 
@@ -19,7 +20,15 @@ export default function Footer() {
         
         {/* Brand logo details */}
         <div className="flex items-center gap-2 group cursor-pointer" onClick={scrollToTop}>
-          <Cpu className="w-4 h-4 text-cyan-400 group-hover:rotate-180 transition-transform duration-700" />
+          <div className="relative w-8 h-8 overflow-hidden rounded-full border border-zinc-800/50 flex items-center justify-center bg-black">
+            <Image
+              src="/logo.png"
+              alt="Logo"
+              width={100}
+              height={100}
+              className="object-cover w-full h-full scale-[1.2] group-hover:rotate-[360deg] transition-transform duration-700"
+            />
+          </div>
           <span className="font-mono text-xs font-bold tracking-[0.25em] text-slate-900 dark:text-white uppercase">
             Jitendra
             <span className="text-[#d4af37]">.</span>

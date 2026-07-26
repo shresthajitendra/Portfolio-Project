@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import { ExternalLink, Code, Lock } from "lucide-react";
 import { PROJECTS } from "@/constants";
 import SectionWrapper from "@/components/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 
-const TAGS = ["All", "Next.js", "Three.js", "Python", "React Three Fiber"];
+const TAGS = ["All", "Python", "Frontend", "Backend"];
 
 export default function Projects() {
   const [activeTag, setActiveTag] = useState("All");
@@ -93,19 +94,38 @@ function ProjectCard({ project }: ProjectCardProps) {
       className="relative flex flex-col rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] backdrop-blur-md overflow-hidden transition-all duration-300 ease-out shadow-[0_10px_35px_rgba(0,0,0,0.5)] group h-full"
       style={{ transformStyle: "preserve-3d" }}
     >
-      {/* Visual Placeholder Graphic Panel with custom glowing code canvas grids */}
+      {/* Visual Graphic Panel - Uses image if provided, otherwise fallback cybergrid */}
       <div className="w-full h-48 bg-slate-200 dark:bg-[#0a0a0c] relative flex items-center justify-center border-b border-slate-300 dark:border-zinc-900/50 overflow-hidden">
-        {/* Animated Cybergrid background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#0c0c0e_1px,transparent_1px),linear-gradient(to_bottom,#0c0c0e_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black_70%)]" />
-        <div className="absolute inset-0 bg-radial-[circle_at_center] from-purple-500/5 to-transparent pointer-events-none group-hover:from-cyan-500/10 transition-all duration-700" />
+        {project.image ? (
+          <Image 
+            src={project.image} 
+            alt={project.title} 
+            fill 
+            className="object-cover transition-transform duration-700 group-hover:scale-110" 
+          />
+        ) : (
+          <>
+            {/* Animated Cybergrid background */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#0c0c0e_1px,transparent_1px),linear-gradient(to_bottom,#0c0c0e_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black_70%)]" />
+            <div className="absolute inset-0 bg-radial-[circle_at_center] from-purple-500/5 to-transparent pointer-events-none group-hover:from-cyan-500/10 transition-all duration-700" />
+            
+            {/* Futuristic wireframe graphic */}
+            <div className="w-20 h-20 rounded-full border-2 border-dashed border-slate-400 dark:border-zinc-700 flex items-center justify-center group-hover:border-cyan-500/50 group-hover:rotate-180 transition-all duration-1000 shadow-[0_0_15px_rgba(0,0,0,0.1)] group-hover:shadow-[0_0_25px_rgba(6,182,212,0.3)] relative">
+              {/* Outer pulsing ring */}
+              <div className="absolute inset-0 rounded-full border border-cyan-500/0 group-hover:border-cyan-500/30 group-hover:scale-125 transition-all duration-1000" />
+              
+              <Code className="text-slate-500 dark:text-zinc-500 group-hover:text-cyan-500 w-8 h-8 transition-colors group-hover:scale-110" />
+            </div>
+            
+            {/* Typing effect text below icon */}
+            <div className="absolute bottom-6 font-mono text-[10px] text-cyan-600/70 dark:text-cyan-400/70 tracking-[0.2em] uppercase font-bold group-hover:animate-pulse">
+              [ Coming Soon ]
+            </div>
+          </>
+        )}
         
-        {/* Futuristic wireframe graphic */}
-        <div className="w-16 h-16 rounded-full border border-dashed border-slate-300 dark:border-zinc-800 flex items-center justify-center group-hover:border-cyan-500/30 group-hover:rotate-180 transition-all duration-1000">
-          <Code className="text-slate-500 dark:text-zinc-600 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 w-6 h-6 transition-colors" />
-        </div>
-
         {/* Ambient top glowing line */}
-        <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
       </div>
 
       {/* Card Content details */}

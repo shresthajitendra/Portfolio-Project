@@ -14,23 +14,25 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Jitendra Shrestha | Immersive AI & Creative Portfolio",
+  title: "Jitendra Shrestha | Portfolio Website",
   description:
     "Explore the luxury, futuristic digital space journey of Jitendra Shrestha - Future AI Engineer, Creative Developer, and Web Enthusiast from Nepal.",
   keywords: ["Jitendra Shrestha", "AI Engineer Nepal", "Creative Developer", "Next.js Portfolio", "WebGL Web Design"],
   authors: [{ name: "Jitendra Shrestha" }],
   openGraph: {
-    title: "Jitendra Shrestha | Immersive AI & Creative Portfolio",
+    title: "Jitendra Shrestha | Portfolio Website",
     description: "Futuristic digital space journey of Jitendra Shrestha - Future AI Engineer.",
     url: "https://jitendra.dev",
     siteName: "Jitendra Portfolio",
     locale: "en_US",
     type: "website",
+    images: ["/logo.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jitendra Shrestha | Immersive Portfolio",
+    title: "Jitendra Shrestha | Portfolio Website",
     description: "Future AI Engineer & Creative Developer Portfolio",
+    images: ["/logo.png"],
   },
 };
 

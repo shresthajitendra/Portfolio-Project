@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, X, Sun, Moon, Cpu } from "lucide-react";
+import Image from "next/image";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { PERSONAL_INFO } from "@/constants";
 import { useTheme } from "./ThemeProvider";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
@@ -45,8 +46,8 @@ export default function Navbar() {
       aria-label="Main navigation"
       className={`fixed top-0 left-0 w-full z-[9900] transition-all duration-500 border-b ${
         isScrolled
-          ? "bg-[#030303]/60 dark:bg-[#030303]/75 border-zinc-900/50 backdrop-blur-md py-3.5"
-          : "bg-transparent border-transparent py-6"
+          ? "bg-[#030303]/70 dark:bg-[#030303]/75 border-zinc-900/50 backdrop-blur-md py-3.5"
+          : "bg-[#030303]/60 dark:bg-transparent border-transparent backdrop-blur-md dark:backdrop-blur-none py-6"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
@@ -56,10 +57,17 @@ export default function Navbar() {
           onClick={(e) => handleNavClick(e, "#home")}
           className="flex items-center gap-2 group cursor-pointer"
         >
-          <Cpu className="w-5 h-5 text-cyan-400 group-hover:rotate-90 transition-transform duration-500" />
-          <span className="font-mono text-sm font-black tracking-[0.25em] text-white uppercase relative">
-            Jitendra
-            <span className="text-[#d4af37]">.</span>
+          <span className="relative flex items-center pb-1">
+            <div className="relative flex items-center justify-center w-10 h-10 overflow-hidden rounded-full border border-zinc-800/50">
+              <Image 
+                src="/jiten.png" 
+                alt="Logo" 
+                width={80} 
+                height={80} 
+                className="object-cover w-full h-full scale-[1.2]" 
+                priority 
+              />
+            </div>
             {/* Hover bottom neon outline */}
             <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-cyan-400 to-purple-500 group-hover:w-full transition-all duration-300" />
           </span>

@@ -77,28 +77,23 @@ export default function Hero({ isLoading }: HeroProps) {
 
       <div className="max-w-7xl mx-auto w-full px-6 md:px-12 relative z-10">
 
-        {/* ── MOBILE ONLY: Profile pic (left) + Animation (right) on top ── */}
+        {/* ── MOBILE ONLY: Profile pic (left) + Animation (right) ── */}
         <div className="flex lg:hidden items-center justify-between gap-4 mb-8 mt-2">
           {/* Profile Picture - left */}
           <div className="relative shrink-0">
-            <div className="w-[165px] h-[165px] rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-[20px] absolute inset-0 pointer-events-none" />
+            <div className="w-[150px] h-[150px] rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-[20px] absolute inset-0 pointer-events-none" />
             <Image
               src="/jiten.png"
               alt="Jitendra Shrestha"
-              width={165}
-              height={165}
+              width={150}
+              height={150}
               priority
-              className="w-[165px] h-[165px] rounded-full object-cover shadow-2xl border-2 border-cyan-500/30 relative z-10"
+              className="w-[150px] h-[150px] rounded-full object-cover shadow-2xl border-2 border-cyan-500/30 relative z-10"
             />
           </div>
-          {/* Decorative orb on mobile — zero JS cost, no three.js */}
-          <div className="flex-1 relative flex items-center justify-center" style={{ height: "140px" }}>
-            <div className="relative w-28 h-28 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-600/20 blur-xl" />
-              <div className="absolute inset-2 rounded-full border border-cyan-500/20" />
-              <div className="absolute inset-4 rounded-full border border-purple-500/15 animate-spin-slow" />
-              <div className="w-4 h-4 rounded-full bg-cyan-400/60 blur-sm" />
-            </div>
+          {/* Animation - right */}
+          <div className="flex-1 relative flex items-center justify-center h-[200px]">
+             {isDesktop === false && <ThreeCanvas isLoading={isLoading} />}
           </div>
         </div>
 
@@ -181,7 +176,7 @@ export default function Hero({ isLoading }: HeroProps) {
           <div className="hidden lg:flex col-span-12 lg:col-span-6 w-full flex-col items-center justify-center overflow-visible relative">
             {/* Inner circle glowing frame */}
             <div className="absolute w-[320px] md:w-[480px] h-[320px] md:h-[480px] rounded-full bg-gradient-to-r from-cyan-500/5 to-purple-500/5 blur-[40px] pointer-events-none -z-10" />
-            {isDesktop && <ThreeCanvas isLoading={isLoading} />}
+            {isDesktop === true && <ThreeCanvas isLoading={isLoading} />}
             <div className="absolute top-[40%] left-1/2 -translate-x-1/2 z-20">
               <Image src="/jiten.png" alt="Jitendra Shrestha" width={200} height={200} priority className="w-[200px] h-[200px] rounded-full object-cover shadow-2xl border-2 border-cyan-500/30" />
             </div>
@@ -190,11 +185,11 @@ export default function Hero({ isLoading }: HeroProps) {
         </div>
       </div>
 
-      {/* Downward Scroll Indicator */}
+      {/* Downward Scroll Indicator (Desktop Only) */}
       <button
         onClick={() => scrollToSection("#about")}
         aria-label="Scroll to About section"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer flex flex-col items-center gap-2 group z-20"
+        className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer flex-col items-center gap-2 group z-20"
       >
         <span className="text-[10px] font-mono tracking-widest text-slate-500 dark:text-zinc-400 group-hover:text-slate-700 dark:group-hover:text-zinc-300 transition-colors uppercase">
           Orbit Scroll
