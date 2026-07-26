@@ -14,7 +14,7 @@ const LOG_MESSAGES = [
   { threshold: 45, text: "SCALING SHADER NOISE AND NEBULA BLENDS..." },
   { threshold: 62, text: "SPAWNING NEURAL CORE PARTICLE AVATAR..." },
   { threshold: 78, text: "MAP CANVAS-TEXTURE LAPTOP CODE STREAM..." },
-  { threshold: 90, text: "INITIALIZING FLOATING CHATBOT INTERCONNECT..." },
+  { threshold: 90, text: "INITIALIZING INTERACTIVE PORTFOLIO INTERFACE..." },
   { threshold: 100, text: "JITENDRA_SHRESTHA_PORTFOLIO ONLINE // SECURE" }
 ];
 

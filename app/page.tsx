@@ -18,7 +18,6 @@ const Education = dynamic(() => import("@/sections/Education"));
 const Certificates = dynamic(() => import("@/sections/Certificates"));
 const Contact = dynamic(() => import("@/sections/Contact"));
 const Footer = dynamic(() => import("@/sections/Footer"));
-const Chatbot = dynamic(() => import("@/components/Chatbot"), { ssr: false });
 
 export default function Home() {
   return (
@@ -49,9 +48,6 @@ export default function Home() {
         <Contact />
         <Footer />
       </div>
-
-      {/* Floating AI Chatbot */}
-      <Chatbot />
 
     </main>
   );
