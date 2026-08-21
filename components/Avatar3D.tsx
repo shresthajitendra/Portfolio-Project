@@ -13,7 +13,7 @@ export default function Avatar3D() {
 
   // Generate particle coordinate arrays for the holographic core
   const [positions, colors] = useMemo(() => {
-    const count = 1200;
+    const count = 500;
     const pos = new Float32Array(count * 3);
     const cols = new Float32Array(count * 3);
     const colorCyan = new THREE.Color("#00f0ff");

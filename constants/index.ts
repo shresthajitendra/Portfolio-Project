@@ -75,7 +75,7 @@ export const CERTIFICATES = [
     title: "Certificate of Participation — AI Bootcamp",
     issuer: "CSIT Association of Nepal / DLYTICA Academy",
     date: "June 2026",
-    file: "/certs/AI_Bootcamp_certificate.jpg"
+    file: "/certs/AI_Bootcamp_certificate_opt.jpg"
   },
   {
     id: "cert-2",

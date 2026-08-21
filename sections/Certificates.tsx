@@ -5,6 +5,7 @@ import { Award, Calendar, ShieldCheck, ExternalLink, X, ZoomIn, FileText } from 
 import { CERTIFICATES } from "@/constants";
 import SectionWrapper from "@/components/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
+import Image from "next/image";
 
 export default function Certificates() {
   const [activeCert, setActiveCert] = useState<null | (typeof CERTIFICATES)[0]>(null);
@@ -52,12 +53,12 @@ export default function Certificates() {
               {/* Glow */}
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.1),transparent_70%)]" />
 
-              {/* Content — only show after client mount to avoid hydration mismatch */}
               {mounted && isImage(cert.file) ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <Image
                   src={cert.file}
                   alt={cert.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300"
                 />
               ) : mounted && isPDF(cert.file) ? (

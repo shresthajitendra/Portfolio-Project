@@ -61,8 +61,9 @@ export default function Navbar() {
               <Image 
                 src="/jiten.png" 
                 alt="Logo" 
-                width={80} 
-                height={80} 
+                width={40} 
+                height={40} 
+                sizes="40px"
                 className="object-cover w-full h-full scale-[1.2]" 
                 priority 
               />

@@ -7,8 +7,6 @@ import { Button } from "@/components/ui/Button";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 
-const ThreeCanvas = dynamic(() => import("@/components/ThreeCanvas"), { ssr: false });
-
 interface HeroProps {
   isLoading: boolean;
 }
@@ -17,13 +15,45 @@ export default function Hero({ isLoading }: HeroProps) {
   const [taglineIndex, setTaglineIndex] = useState(0);
   const [taglineText, setTaglineText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [shouldRender3D, setShouldRender3D] = useState(false);
+  const [ThreeCanvas, setThreeCanvas] = useState<React.ComponentType<any> | null>(null);
 
-  useLayoutEffect(() => {
-    const handleResize = () => setIsDesktop(window.innerWidth >= 1024);
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+  useEffect(() => {
+    if (shouldRender3D) {
+      import("@/components/ThreeCanvas").then((mod) => {
+        setThreeCanvas(() => mod.default);
+      });
+    }
+  }, [shouldRender3D]);
+
+  useEffect(() => {
+    if (window.innerWidth < 1024) return;
+
+    let loaded = false;
+    const load3D = () => {
+      if (loaded) return;
+      loaded = true;
+      setShouldRender3D(true);
+      cleanup();
+    };
+
+    const cleanup = () => {
+      window.removeEventListener("mousemove", load3D);
+      window.removeEventListener("scroll", load3D);
+      window.removeEventListener("touchstart", load3D);
+    };
+
+    window.addEventListener("mousemove", load3D, { passive: true });
+    window.addEventListener("scroll", load3D, { passive: true });
+    window.addEventListener("touchstart", load3D, { passive: true });
+
+    // Fallback to load automatically after a safe 4.5 second idle timeout
+    const fallback = setTimeout(load3D, 4500);
+
+    return () => {
+      cleanup();
+      clearTimeout(fallback);
+    };
   }, []);
   
   // Custom high-performance typing hook logic for the introduction subtitle
@@ -77,23 +107,19 @@ export default function Hero({ isLoading }: HeroProps) {
 
       <div className="max-w-7xl mx-auto w-full px-6 md:px-12 relative z-10">
 
-        {/* ── MOBILE ONLY: Profile pic (left) + Animation (right) ── */}
-        <div className="flex lg:hidden items-center justify-between gap-4 mb-8 mt-2">
-          {/* Profile Picture - left */}
+        {/* ── MOBILE ONLY: Profile Pic with Holographic Aura ── */}
+        <div className="flex lg:hidden items-center justify-center mb-8 mt-2">
           <div className="relative shrink-0">
-            <div className="w-[150px] h-[150px] rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-[20px] absolute inset-0 pointer-events-none" />
+            <div className="w-[160px] h-[160px] rounded-full bg-gradient-to-r from-cyan-500/30 via-purple-500/30 to-amber-500/30 blur-[25px] absolute inset-0 animate-pulse pointer-events-none" />
             <Image
               src="/jiten.png"
               alt="Jitendra Shrestha"
-              width={150}
-              height={150}
+              width={160}
+              height={160}
               priority
-              className="w-[150px] h-[150px] rounded-full object-cover shadow-2xl border-2 border-cyan-500/30 relative z-10"
+              sizes="(max-width: 1023px) 160px, 200px"
+              className="w-[160px] h-[160px] rounded-full object-cover shadow-2xl border-2 border-cyan-500/40 relative z-10"
             />
-          </div>
-          {/* Animation - right */}
-          <div className="flex-1 relative flex items-center justify-center h-[200px]">
-             {isDesktop === false && <ThreeCanvas isLoading={isLoading} />}
           </div>
         </div>
 
@@ -176,9 +202,9 @@ export default function Hero({ isLoading }: HeroProps) {
           <div className="hidden lg:flex col-span-12 lg:col-span-6 w-full flex-col items-center justify-center overflow-visible relative">
             {/* Inner circle glowing frame */}
             <div className="absolute w-[320px] md:w-[480px] h-[320px] md:h-[480px] rounded-full bg-gradient-to-r from-cyan-500/5 to-purple-500/5 blur-[40px] pointer-events-none -z-10" />
-            {isDesktop === true && <ThreeCanvas isLoading={isLoading} />}
+            {shouldRender3D && ThreeCanvas && <ThreeCanvas isLoading={isLoading} />}
             <div className="absolute top-[40%] left-1/2 -translate-x-1/2 z-20">
-              <Image src="/jiten.png" alt="Jitendra Shrestha" width={200} height={200} priority className="w-[200px] h-[200px] rounded-full object-cover shadow-2xl border-2 border-cyan-500/30" />
+              <Image src="/jiten.png" alt="Jitendra Shrestha" width={200} height={200} priority sizes="200px" className="w-[200px] h-[200px] rounded-full object-cover shadow-2xl border-2 border-cyan-500/30" />
             </div>
           </div>
 

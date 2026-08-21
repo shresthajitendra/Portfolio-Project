@@ -16,7 +16,7 @@ export default function ThreeCanvas({ isLoading }: ThreeCanvasProps) {
       <Canvas
         dpr={1}
         camera={{ position: [0, 0, 7.5], fov: 45 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: false, alpha: true, powerPreference: "high-performance", stencil: false }}
         performance={{ min: 0.5 }}
         className="w-full h-full"
       >
