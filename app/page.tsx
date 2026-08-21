@@ -11,7 +11,6 @@ const SpaceBackground = dynamic(() => import("@/components/SpaceBackground"), { 
 
 const About = dynamic(() => import("@/sections/About"));
 const Skills = dynamic(() => import("@/sections/Skills"));
-const Projects = dynamic(() => import("@/sections/Projects"));
 const Services = dynamic(() => import("@/sections/Services"));
 const CodingJourney = dynamic(() => import("@/sections/CodingJourney"));
 const Education = dynamic(() => import("@/sections/Education"));
@@ -40,7 +39,6 @@ export default function Home() {
         <Hero isLoading={false} />
         <About />
         <Skills />
-        <Projects />
         <Services />
         <CodingJourney />
         <Education />

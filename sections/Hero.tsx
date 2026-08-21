@@ -125,10 +125,10 @@ export default function Hero({ isLoading }: HeroProps) {
               <Button
                 variant="cyan"
                 size="md"
-                onClick={() => scrollToSection("#projects")}
+                onClick={() => scrollToSection("#skills")}
                 className="flex items-center gap-2"
               >
-                View Projects
+                Explore Skills
                 <ArrowUpRight size={14} />
               </Button>
               

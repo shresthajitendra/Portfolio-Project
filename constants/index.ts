@@ -41,38 +41,6 @@ export const SKILLS = [
   { name: "Drawing", label: "Creative Visualization & Sketching", category: "Creative Tools", color: "purple", level: 89 }
 ];
 
-export const PROJECTS = [
-  {
-    id: "portfolio-website",
-    title: "Personal Portfolio Website",
-    description: "My very first project — this portfolio website built with pure HTML, CSS, and JavaScript. A milestone that represents my journey from student to developer, showcasing my work, skills, and journey.",
-    tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "Frontend"],
-    image: "/project1.png",
-    github: "https://github.com/shresthajitendra/Portfolio-website/blob/main/index.html",
-    live: "https://jitendra-portfolio-site.vercel.app",
-    featured: true
-  },
-  {
-    id: "age-calculator",
-    title: "Advanced Age Calculator",
-    description: "A fully functional Age Calculator that computes exact age in years, months, and days. Features API integration for real-time data fetching and a clean, intuitive interface — demonstrating DOM manipulation, asynchronous logic, and responsive UX design.",
-    tech: ["JavaScript", "HTML5", "CSS3", "API Integration", "Frontend"],
-    image: "/project2.png",
-    github: "https://github.com/shresthajitendra/Portfolio-website/blob/main/age-calculator.html",
-    live: "https://jitendra-portfolio-site.vercel.app/age-calculator.html",
-    featured: true
-  },
-  {
-    id: "coming-soon",
-    title: "Project #03 — In Development",
-    description: "Something exciting is in the works. Built on lessons learned from previous projects, it promises fresh features and new innovations. Stay tuned for the big reveal!",
-    tech: ["Coming Soon"],
-    image: "",
-    github: "",
-    live: "",
-    featured: false
-  }
-];
 
 export const EDUCATION = [
   {
